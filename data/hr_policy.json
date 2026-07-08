@@ -1,0 +1,38 @@
+{
+  "leave_policy": {
+    "casual_leave": {
+      "title": "Casual Leave",
+      "description": "Employees are entitled to 12 casual leave days per calendar year."
+    },
+    "sick_leave": {
+      "title": "Sick Leave",
+      "description": "Employees are entitled to 10 sick leave days per calendar year."
+    },
+    "earned_leave": {
+      "title": "Earned Leave",
+      "description": "Employees earn 18 paid leave days annually."
+    }
+  },
+
+  "work_policy": {
+    "work_from_home": {
+      "title": "Work From Home",
+      "description": "Employees may work from home up to two days per week with manager approval."
+    },
+    "working_hours": {
+      "title": "Working Hours",
+      "description": "Standard working hours are 9:00 AM to 6:00 PM, Monday through Friday."
+    }
+  },
+
+  "employment_policy": {
+    "probation": {
+      "title": "Probation Period",
+      "description": "The probation period is six months from the date of joining."
+    },
+    "notice_period": {
+      "title": "Notice Period",
+      "description": "Employees must serve a 60-day notice period before leaving the company."
+    }
+  }
+}

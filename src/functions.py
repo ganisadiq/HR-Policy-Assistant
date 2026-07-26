@@ -1,11 +1,21 @@
-import json
+from src.embedding.azure_embedding_service import AzureEmbeddingService
+from src.retrieval.faiss_retriever import FAISSRetriever
 
-with open(r'C:\Users\ganisadiq\Projects\Azure\HR-Policy-Assistant\data\hr_policy.json', 'r') as file:
-    data = json.load(file)
-    
-def search_policies(policy:str):
-    for category,detail in data.items():
-        for policy_name, policies in detail.items():
-            if policies['title'].lower( ) == policy.lower():
-                return policies['description']
-    return "Sorry, I couldn't find that policy."
+
+embedding_service = AzureEmbeddingService()
+retriever = FAISSRetriever(embedding_service)
+
+def search_policies(policy: str):
+
+    chunks = retriever.retrieve(policy)
+
+    if not chunks:
+        return "Sorry, I couldn't find any relevant HR policy."
+
+    context = ""
+
+    for chunk in chunks:
+        context += chunk.text
+        context += "\n\n-----------------------------\n\n"
+
+        return context

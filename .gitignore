@@ -5,7 +5,7 @@ __pycache__/
 
 # IDE settings
 .vscode/
-
+a
 # Streamlit local config
 .streamlit/
 
